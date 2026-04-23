@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block title %}Sell{% endblock %}
+
+{% block main %}
+<form action="/sell" method="post">
+    <select class="form-control mb-2" name="symbol">
+        <option value="">Select Symbol</option>
+        {% for stock in stocks %}
+        <option value="{{ stock.symbol }}">{{ stock.symbol }}</option>
+        {% endfor %}
+    </select>
+    <input class="form-control mb-2" name="shares" placeholder="Shares" type="number" min="1">
+    <button class="btn btn-primary" type="submit">Sell</button>
+</form>
+{% endblock %}
